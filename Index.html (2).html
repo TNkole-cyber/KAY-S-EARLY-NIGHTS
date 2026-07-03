@@ -1,0 +1,698 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+.eh2-root {
+  --bg: #FFF8F4;
+  --bg-card: #FFFFFF;
+  --pink: #FF9FB8;
+  --pink-deep: #FF7CA0;
+  --pink-soft: #FFE3EA;
+  --lavender: #C9B7EA;
+  --lavender-soft: #EFE7FB;
+  --peach: #FFCB94;
+  --peach-soft: #FFEBD3;
+  --sage: #B9D8C2;
+  --text: #6B4B63;
+  --text-soft: #B79AAF;
+  --line: #FBE3E9;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF8F4 0%, #FFF1F4 100%);
+  color: var(--text);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 0 0 60px;
+}
+.eh2-root *, .eh2-root *::before, .eh2-root *::after { box-sizing: border-box; }
+
+.eh2-floaties { position: absolute; inset: 0; height: 100%; min-height: 900px; pointer-events: none; overflow: hidden; z-index: 0; }
+.eh2-floaty {
+  position: absolute;
+  font-size: 16px;
+  opacity: 0.35;
+  animation: eh2-drift linear infinite;
+}
+@keyframes eh2-drift {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-120vh) rotate(30deg); opacity: 0; }
+}
+
+.eh2-settings-btn {
+  position: absolute; top: 20px; right: 20px; z-index: 5;
+  background: var(--bg-card); border: 1.5px solid var(--line);
+  color: var(--pink-deep); width: 38px; height: 38px; border-radius: 50%;
+  cursor: pointer; font-size: 16px; box-shadow: 0 4px 12px -4px #FF9FB840;
+  transition: transform 0.4s;
+}
+.eh2-settings-btn:hover { transform: rotate(50deg) scale(1.05); }
+
+.eh2-hero {
+  position: relative; z-index: 1;
+  text-align: center; padding: 56px 24px 8px;
+  opacity: 0; animation: eh2-rise 0.8s cubic-bezier(.19,1,.22,1) forwards;
+}
+@keyframes eh2-rise { from { opacity:0; transform: translateY(16px);} to { opacity:1; transform: translateY(0);} }
+.eh2-eyebrow { font-size: 11px; letter-spacing: 3px; font-weight: 700; color: var(--pink-deep); margin-bottom: 10px; }
+.eh2-title {
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(42px, 9vw, 62px);
+  color: var(--text); margin: 0 0 6px; line-height: 1;
+}
+.eh2-sub { font-size: 14px; font-weight: 600; color: var(--text-soft); margin: 0; }
+.eh2-sub b { color: var(--pink-deep); font-weight: 700; }
+
+.eh2-flower-card {
+  position: relative; z-index: 1;
+  max-width: 320px; margin: 26px auto 0; text-align: center;
+  background: var(--bg-card); border-radius: 32px; padding: 30px 20px 24px;
+  box-shadow: 0 12px 30px -12px #FF9FB855;
+  opacity: 0; animation: eh2-rise 0.8s cubic-bezier(.19,1,.22,1) 0.1s forwards;
+}
+.eh2-flower-emoji { font-size: 54px; display: block; animation: eh2-bounce-in 0.5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes eh2-bounce-in { from { transform: scale(0.4); opacity:0; } to { transform: scale(1); opacity:1; } }
+.eh2-streak-num {
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 52px; color: var(--pink-deep);
+  line-height: 1; margin-top: 4px;
+}
+.eh2-streak-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--text-soft); text-transform: uppercase; }
+
+.eh2-log-btn-main {
+  display: block; margin: 22px auto 0; z-index: 1; position: relative;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 15px;
+  color: #fff; background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+  border: none; padding: 16px 30px; border-radius: 100px; cursor: pointer;
+  box-shadow: 0 10px 24px -8px #FF7CA080;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  opacity: 0; animation: eh2-rise 0.8s cubic-bezier(.19,1,.22,1) 0.18s forwards;
+}
+.eh2-log-btn-main:hover { transform: translateY(-2px) scale(1.03); }
+.eh2-log-btn-main:active { transform: scale(0.97); }
+
+.eh2-garland-section {
+  max-width: 620px; margin: 34px auto 0; padding: 0 20px; position: relative; z-index: 1;
+  opacity: 0; animation: eh2-rise 0.8s cubic-bezier(.19,1,.22,1) 0.24s forwards;
+}
+.eh2-garland-title { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-soft); text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+.eh2-garland-scroll { overflow-x: auto; padding: 10px 4px 18px; scrollbar-width: none; }
+.eh2-garland-scroll::-webkit-scrollbar { display: none; }
+.eh2-garland {
+  display: flex; align-items: center; gap: 4px; width: max-content; margin: 0 auto;
+  position: relative;
+}
+.eh2-garland::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  z-index: 0;
+}
+.eh2-charm {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--bg-card);
+  border: 2px solid var(--line); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0; position: relative; z-index: 1;
+  animation: eh2-charm-in 0.4s cubic-bezier(.34,1.56,.64,1) backwards;
+  cursor: pointer;
+}
+.eh2-charm:nth-child(odd) { transform: translateY(-7px); }
+.eh2-charm:nth-child(even) { transform: translateY(7px); }
+@keyframes eh2-charm-in { from { opacity: 0; transform: scale(0.3) translateY(0); } }
+.eh2-charm.eh2-c-early { background: var(--pink-soft); border-color: var(--pink); }
+.eh2-charm.eh2-c-late { background: var(--lavender-soft); border-color: var(--lavender); }
+.eh2-charm.eh2-c-excused { background: var(--peach-soft); border-color: var(--peach); }
+.eh2-charm.eh2-c-future { opacity: 0.4; border-style: dashed; }
+.eh2-charm.eh2-c-today { box-shadow: 0 0 0 3px #FF9FB855; }
+
+.eh2-summary-row {
+  display: flex; justify-content: center; gap: 28px; max-width: 500px; margin: 6px auto 0;
+  flex-wrap: wrap; position: relative; z-index: 1;
+  opacity: 0; animation: eh2-rise 0.8s cubic-bezier(.19,1,.22,1) 0.3s forwards;
+}
+.eh2-summary-item {
+  background: var(--bg-card); border-radius: 16px; padding: 10px 16px;
+  font-size: 13px; font-weight: 700; color: var(--text); box-shadow: 0 4px 14px -8px #6B4B6340;
+}
+.eh2-summary-item span { color: var(--pink-deep); }
+
+.eh2-cal-section {
+  max-width: 480px; margin: 40px auto 0; padding: 0 20px; position: relative; z-index: 1;
+  opacity: 0; animation: eh2-rise 0.8s cubic-bezier(.19,1,.22,1) 0.36s forwards;
+}
+.eh2-cal-card { background: var(--bg-card); border-radius: 28px; padding: 22px 18px; box-shadow: 0 12px 30px -14px #6B4B6340; }
+.eh2-cal-title { font-family: 'Caveat', cursive; font-weight: 700; font-size: 24px; text-align: center; margin-bottom: 14px; }
+.eh2-weekdays, .eh2-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.eh2-weekdays { margin-bottom: 8px; }
+.eh2-weekdays div { text-align: center; font-size: 10px; font-weight: 700; color: var(--text-soft); letter-spacing: 0.5px; }
+.eh2-day {
+  aspect-ratio: 1; border-radius: 14px; background: var(--pink-soft20, #FFF3F6);
+  border: 1.5px dashed var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  cursor: pointer; position: relative;
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+  animation: eh2-day-in 0.4s cubic-bezier(.19,1,.22,1) backwards;
+}
+@keyframes eh2-day-in { from { opacity:0; transform: scale(0.7);} to { opacity:1; transform: scale(1);} }
+.eh2-day:hover { transform: translateY(-2px) scale(1.05); }
+.eh2-day.eh2-empty { visibility: hidden; cursor: default; }
+.eh2-day.eh2-future { opacity: 0.35; cursor: default; }
+.eh2-day.eh2-future:hover { transform: none; }
+.eh2-day-num { font-size: 10px; font-weight: 700; color: var(--text-soft); }
+.eh2-day.eh2-today { border: 2px solid var(--pink-deep); border-style: solid; }
+.eh2-day.eh2-early { background: var(--pink-soft); border-style: solid; border-color: var(--pink); }
+.eh2-day.eh2-late { background: var(--lavender-soft); border-style: solid; border-color: var(--lavender); }
+.eh2-day.eh2-excused { background: var(--peach-soft); border-style: solid; border-color: var(--peach); }
+.eh2-day-glyph { font-size: 15px; }
+.eh2-day-badge { position: absolute; top: -4px; right: -4px; font-size: 9px; }
+
+.eh2-overlay {
+  position: fixed; inset: 0; background: #6B4B6350; backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  opacity: 0; transition: opacity 0.25s;
+}
+.eh2-overlay.eh2-open { display: flex; opacity: 1; }
+.eh2-modal {
+  background: var(--bg-card); border-radius: 28px; padding: 30px 26px; width: 100%; max-width: 360px;
+  text-align: center; transform: translateY(16px) scale(0.95); transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  max-height: 88vh; overflow-y: auto;
+}
+.eh2-overlay.eh2-open .eh2-modal { transform: translateY(0) scale(1); }
+.eh2-modal h2 { font-family: 'Caveat', cursive; font-weight: 700; font-size: 26px; margin: 0 0 4px; }
+.eh2-modal-sub { font-size: 12px; color: var(--text-soft); font-weight: 600; margin: 0 0 20px; }
+
+.eh2-choice-row { display: flex; gap: 8px; margin-bottom: 18px; }
+.eh2-choice {
+  flex: 1; background: #FFF8F4; border: 2px solid var(--line); border-radius: 18px;
+  padding: 14px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 11px; color: var(--text-soft);
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), border-color 0.2s, background 0.2s;
+}
+.eh2-choice span:first-child { font-size: 22px; }
+.eh2-choice:hover { transform: translateY(-2px); }
+.eh2-choice.eh2-selected { transform: scale(1.05); color: var(--text); }
+.eh2-choice[data-type="early"].eh2-selected { background: var(--pink-soft); border-color: var(--pink); }
+.eh2-choice[data-type="late"].eh2-selected { background: var(--lavender-soft); border-color: var(--lavender); }
+.eh2-choice[data-type="excused"].eh2-selected { background: var(--peach-soft); border-color: var(--peach); }
+
+.eh2-time-detail { margin-bottom: 18px; }
+.eh2-field-label { font-size: 11px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 10px; }
+.eh2-time-readout {
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 30px; color: var(--pink-deep); margin-bottom: 8px;
+}
+input[type="range"].eh2-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%; height: 8px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--pink-soft), var(--lavender-soft));
+  outline: none; margin-bottom: 4px;
+}
+input[type="range"].eh2-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--pink-deep); border: 3px solid #fff; box-shadow: 0 2px 8px #FF7CA060; cursor: pointer;
+}
+input[type="range"].eh2-slider::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--pink-deep); border: 3px solid #fff; cursor: pointer;
+}
+.eh2-slider-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-soft); font-weight: 600; }
+
+.eh2-btn-primary, .eh2-btn-secondary {
+  width: 100%; padding: 14px; border-radius: 100px; border: none; font-family: 'Quicksand', sans-serif;
+  font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 8px; transition: transform 0.2s;
+}
+.eh2-btn-primary { background: linear-gradient(135deg, var(--pink), var(--pink-deep)); color: #fff; }
+.eh2-btn-primary:hover { transform: scale(1.02); }
+.eh2-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.eh2-btn-secondary { background: transparent; border: 2px solid var(--line); color: var(--text-soft); }
+.eh2-btn-danger { background: none; border: none; color: var(--lavender); font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+
+.eh2-input {
+  width: 100%; background: #FFF8F4; border: 2px solid var(--line); border-radius: 14px; color: var(--text);
+  font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 15px; padding: 12px 14px; margin-bottom: 16px; outline: none;
+  text-align: center;
+}
+.eh2-input:focus { border-color: var(--pink); }
+
+.eh2-celebration {
+  position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #FFE9F0, #FFF8F4); text-align: center; padding: 20px;
+}
+.eh2-celebration.eh2-open { display: flex; }
+.eh2-celebration-inner { animation: eh2-pop 0.6s cubic-bezier(.34,1.56,.64,1); position: relative; z-index: 2; }
+@keyframes eh2-pop { 0% { opacity:0; transform: scale(0.7);} 100% { opacity:1; transform: scale(1);} }
+.eh2-celebration-glyph { font-size: 58px; margin-bottom: 8px; }
+.eh2-celebration h2 { font-family: 'Caveat', cursive; font-weight: 700; font-size: 40px; color: var(--pink-deep); margin: 0 0 8px; }
+.eh2-celebration p { color: var(--text-soft); font-size: 14px; max-width: 300px; margin: 0 auto 22px; font-weight: 600; }
+.eh2-celebration .eh2-btn-primary { max-width: 220px; margin: 0 auto; }
+.eh2-burst { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.eh2-burst-item { position: absolute; top: 50%; left: 50%; font-size: 18px; animation: eh2-burst-fly 1.6s ease-out forwards; }
+@keyframes eh2-burst-fly { to { transform: translate(var(--bx), var(--by)) rotate(var(--br)) scale(0.3); opacity: 0; } }
+
+@media (max-width: 420px) {
+  .eh2-choice-row { gap: 6px; }
+  .eh2-summary-row { gap: 14px; }
+}
+</style>
+
+<div class="eh2-root" id="eh2Root">
+  <div class="eh2-floaties" id="eh2Floaties"></div>
+  <button class="eh2-settings-btn" id="eh2SettingsBtn" title="Settings">⚙</button>
+
+  <div class="eh2-hero">
+    <div class="eh2-eyebrow">OUR LITTLE CHALLENGE</div>
+    <h1 class="eh2-title" id="eh2Title">Early Nights 🌙</h1>
+    <p class="eh2-sub">Asleep by <b id="eh2GoalDisplay">23:30</b> · Day <b id="eh2DayNum">1</b> of <b id="eh2DayTotal">30</b></p>
+  </div>
+
+  <div class="eh2-flower-card">
+    <span class="eh2-flower-emoji" id="eh2FlowerEmoji">🌱</span>
+    <div class="eh2-streak-num" id="eh2StreakNumber">0</div>
+    <div class="eh2-streak-label">nights in a row</div>
+  </div>
+
+  <button class="eh2-log-btn-main" id="eh2OpenLog">💭 How was last night?</button>
+
+  <div class="eh2-garland-section">
+    <div class="eh2-garland-title">This month's little journey</div>
+    <div class="eh2-garland-scroll">
+      <div class="eh2-garland" id="eh2Garland"></div>
+    </div>
+  </div>
+
+  <div class="eh2-summary-row">
+    <div class="eh2-summary-item">🌸 <span id="eh2EarlyCount">0</span> early</div>
+    <div class="eh2-summary-item">🎫 <span id="eh2ExcusedCount">0</span> excused</div>
+    <div class="eh2-summary-item">🏆 <span id="eh2Longest">0</span> best streak</div>
+  </div>
+
+  <div class="eh2-cal-section">
+    <div class="eh2-cal-card">
+      <div class="eh2-cal-title" id="eh2CalMonth">—</div>
+      <div class="eh2-weekdays"><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div><div>Su</div></div>
+      <div class="eh2-cal-grid" id="eh2CalGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="eh2-overlay" id="eh2LogOverlay">
+  <div class="eh2-modal">
+    <h2 id="eh2LogTitle">How was last night, love? 💌</h2>
+    <p class="eh2-modal-sub">Just tap what happened — that's it.</p>
+    <div class="eh2-choice-row">
+      <button class="eh2-choice" data-type="early"><span>🌸</span><span>Early</span></button>
+      <button class="eh2-choice" data-type="late"><span>🌙</span><span>Late</span></button>
+      <button class="eh2-choice" data-type="excused"><span>🎫</span><span>Excused</span></button>
+    </div>
+    <div class="eh2-time-detail" id="eh2TimeDetail" style="display:none;">
+      <span class="eh2-field-label">What time did My Baby fall asleep?</span>
+      <div class="eh2-time-readout" id="eh2TimeReadout">23:00</div>
+      <input type="range" class="eh2-slider" id="eh2TimeSlider" min="1260" max="1560" step="5" value="1380">
+      <div class="eh2-slider-labels"><span>9 PM</span><span>2 AM</span></div>
+    </div>
+    <button class="eh2-btn-primary" id="eh2SubmitLog" disabled>Save night 💫</button>
+    <button class="eh2-btn-secondary" id="eh2CancelLog">Cancel</button>
+    <button class="eh2-btn-danger" id="eh2DeleteLog" style="display:none;">remove this entry</button>
+  </div>
+</div>
+
+<div class="eh2-overlay" id="eh2SettingsOverlay">
+  <div class="eh2-modal">
+    <h2>Settings ✨</h2>
+    <p class="eh2-modal-sub">BYE BYE INSOMNIA👋🏽😌.</p>
+    <span class="eh2-field-label" style="text-align:left;">Your name</span>
+    <input type="text" class="eh2-input" id="eh2NameInput" placeholder="e.g. Zoe">
+    <span class="eh2-field-label" style="text-align:left;">Goal bedtime</span>
+    <input type="time" class="eh2-input" id="eh2GoalInput" value="23:30">
+    <span class="eh2-field-label" style="text-align:left;">Challenge length (days)</span>
+    <input type="number" class="eh2-input" id="eh2LengthInput" value="30" min="7" max="60">
+    <button class="eh2-btn-primary" id="eh2SaveSettings">Save</button>
+    <button class="eh2-btn-secondary" id="eh2CancelSettings">Cancel</button>
+  </div>
+</div>
+
+<div class="eh2-celebration" id="eh2Celebration">
+  <div class="eh2-burst" id="eh2Burst"></div>
+  <div class="eh2-celebration-inner">
+    <div class="eh2-celebration-glyph">🎁</div>
+    <h2 id="eh2CelebrationTitle">The gift is yours!</h2>
+    <p id="eh2CelebrationText">Every early night added up. So proud of you.</p>
+    <button class="eh2-btn-primary" id="eh2CloseCelebration">Close</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const ENTRIES_KEY = 'eh2-entries';
+  const SETTINGS_KEY = 'eh2-settings';
+  let entries = {};
+  let settings = { herName: '', goalTime: '23:30', challengeDays: 30, startDate: null, lastCelebratedStreak: 0, challengeCelebrated: false };
+  let selectedType = null;
+
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  const dateStr = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const todayStr = () => dateStr(new Date());
+  const parseDate = (s) => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+
+  function normTime(t) {
+    const [h, m] = t.split(':').map(Number);
+    return (h < 12 ? h + 24 : h) * 60 + m;
+  }
+  function minutesToLabel(mins) {
+    let h = Math.floor(mins / 60) % 24;
+    const m = mins % 60;
+    const ampm = h >= 12 && h < 24 ? 'PM' : 'AM';
+    let h12 = h % 12; if (h12 === 0) h12 = 12;
+    return `${h12}:${pad(m)} ${ampm}`;
+  }
+  function minutesToHHMM(mins) {
+    const h = Math.floor(mins / 60) % 24;
+    const m = mins % 60;
+    return `${pad(h)}:${pad(m)}`;
+  }
+
+  async function loadData() {
+    try { const raw = localStorage.getItem(ENTRIES_KEY); entries = raw ? JSON.parse(raw) : {}; } catch (e) { entries = {}; }
+    try { const raw = localStorage.getItem(SETTINGS_KEY); if (raw) settings = Object.assign(settings, JSON.parse(raw)); } catch (e) { /* defaults */ }
+    if (!settings.startDate) { settings.startDate = todayStr(); await saveSettings(); }
+  }
+  async function saveEntries() { try { localStorage.setItem(ENTRIES_KEY, JSON.stringify(entries)); } catch (e) { console.error(e); } }
+  async function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { console.error(e); } }
+
+  function buildFloaties() {
+    const field = $('eh2Floaties');
+    field.innerHTML = '';
+    const glyphs = ['💗','✨','🌸','💫'];
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement('div');
+      s.className = 'eh2-floaty';
+      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      s.style.left = Math.random() * 100 + '%';
+      s.style.bottom = (-10 - Math.random() * 20) + '%';
+      s.style.fontSize = (12 + Math.random() * 10) + 'px';
+      s.style.animationDuration = (14 + Math.random() * 12) + 's';
+      s.style.animationDelay = (Math.random() * 14) + 's';
+      field.appendChild(s);
+    }
+  }
+
+  function isEarly(t) { return normTime(t) <= normTime(settings.goalTime); }
+
+  function sortedDates() { return Object.keys(entries).sort(); }
+
+  function computeStreaks() {
+    let cur = 0;
+    let cursor = new Date();
+    if (!entries[todayStr()]) cursor.setDate(cursor.getDate() - 1);
+    while (true) {
+      const ds = dateStr(cursor);
+      const e = entries[ds];
+      if (!e) break;
+      if (e.type === 'excused') { cursor.setDate(cursor.getDate() - 1); continue; }
+      if (e.type === 'early') { cur++; cursor.setDate(cursor.getDate() - 1); continue; }
+      break;
+    }
+    // longest streak across history
+    const dates = sortedDates();
+    let longest = 0, run = 0, prev = null;
+    for (const d of dates) {
+      const e = entries[d];
+      if (e.type === 'excused') { prev = d; continue; }
+      if (e.type === 'early') {
+        if (prev) {
+          const diffDays = (parseDate(d) - parseDate(prev)) / 86400000;
+          run = diffDays <= 1 ? run + 1 : 1;
+        } else run = 1;
+        longest = Math.max(longest, run);
+      } else run = 0;
+      prev = d;
+    }
+    longest = Math.max(longest, cur);
+    return { current: cur, longest };
+  }
+
+  function flowerStage(streak) {
+    if (streak <= 0) return '🌱';
+    if (streak <= 2) return '🌷';
+    if (streak <= 4) return '🌸';
+    if (streak <= 6) return '🌺';
+    return '💐';
+  }
+
+  function animateCount(el, to) {
+    const dur = 600, start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderHero() {
+    const name = settings.herName ? settings.herName.trim() : '';
+    $('eh2Title').textContent = name ? `${name}'s Early Nights 🌙` : 'Early Nights 🌙';
+    $('eh2GoalDisplay').textContent = settings.goalTime;
+    const start = parseDate(settings.startDate);
+    const today = new Date();
+    let dayNum = Math.floor((parseDate(todayStr()) - start) / 86400000) + 1;
+    dayNum = Math.max(1, Math.min(dayNum, settings.challengeDays));
+    $('eh2DayNum').textContent = dayNum;
+    $('eh2DayTotal').textContent = settings.challengeDays;
+  }
+
+  function renderFlower() {
+    const { current, longest } = computeStreaks();
+    $('eh2FlowerEmoji').textContent = flowerStage(current);
+    animateCount($('eh2StreakNumber'), current);
+    $('eh2Longest').textContent = longest;
+
+    let earlyCount = 0, excusedCount = 0;
+    for (const d in entries) {
+      if (entries[d].type === 'early') earlyCount++;
+      if (entries[d].type === 'excused') excusedCount++;
+    }
+    $('eh2EarlyCount').textContent = earlyCount;
+    $('eh2ExcusedCount').textContent = excusedCount;
+
+    if (current > 0 && current % 7 === 0 && settings.lastCelebratedStreak < current) {
+      settings.lastCelebratedStreak = current;
+      saveSettings();
+      triggerCelebration('🌟', `${current} nights in a row!`, `Every one of those early nights counted. So proud of you.`);
+    }
+
+    const start = parseDate(settings.startDate);
+    const dayNum = Math.floor((parseDate(todayStr()) - start) / 86400000) + 1;
+    if (dayNum >= settings.challengeDays && !settings.challengeCelebrated) {
+      settings.challengeCelebrated = true;
+      saveSettings();
+      triggerCelebration('🎁', 'Im So PROUD of you my baby!! LETS GOO!!!!THE GIFT IS WAITING FOR YOU TO COLLECT IT', `YOU DID IT!.`);
+    }
+  }
+
+  function triggerCelebration(glyph, title, text) {
+    $('eh2Celebration').querySelector('.eh2-celebration-glyph').textContent = glyph;
+    $('eh2CelebrationTitle').textContent = title;
+    $('eh2CelebrationText').textContent = text;
+    const burst = $('eh2Burst');
+    burst.innerHTML = '';
+    const glyphs = ['💗','✨','🌸','💫','🎀'];
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('div');
+      s.className = 'eh2-burst-item';
+      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 100 + Math.random() * 220;
+      s.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+      s.style.setProperty('--by', Math.sin(angle) * dist + 'px');
+      s.style.setProperty('--br', (Math.random() * 360) + 'deg');
+      s.style.animationDelay = (Math.random() * 0.3) + 's';
+      burst.appendChild(s);
+    }
+    $('eh2Celebration').classList.add('eh2-open');
+  }
+
+  function charmGlyph(entry) {
+    if (!entry) return '';
+    if (entry.type === 'early') return '🌸';
+    if (entry.type === 'late') return '🌙';
+    if (entry.type === 'excused') return '🎫';
+    return '';
+  }
+
+  function renderGarland() {
+    const garland = $('eh2Garland');
+    garland.innerHTML = '';
+    const start = parseDate(settings.startDate);
+    const today = todayStr();
+    for (let i = 0; i < settings.challengeDays; i++) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + i);
+      const ds = dateStr(d);
+      const entry = entries[ds];
+      const charm = document.createElement('div');
+      charm.className = 'eh2-charm';
+      charm.style.animationDelay = (i * 20) + 'ms';
+      if (ds === today) charm.classList.add('eh2-c-today');
+      if (ds > today) {
+        charm.classList.add('eh2-c-future');
+        charm.textContent = '·';
+      } else if (entry) {
+        charm.classList.add('eh2-c-' + entry.type);
+        charm.textContent = charmGlyph(entry);
+        charm.title = `${ds}${entry.time ? ' — ' + entry.time : ''}`;
+      } else {
+        charm.textContent = '';
+      }
+      if (ds <= today) charm.addEventListener('click', () => openLogModal(ds));
+      garland.appendChild(charm);
+    }
+  }
+
+  function renderCalendar() {
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth();
+    $('eh2CalMonth').textContent = now.toLocaleDateString('en-US', { month: 'long' });
+    const grid = $('eh2CalGrid');
+    grid.innerHTML = '';
+    const firstDay = new Date(y, m, 1);
+    let startOffset = firstDay.getDay() - 1;
+    if (startOffset < 0) startOffset = 6;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const today = todayStr();
+
+    for (let i = 0; i < startOffset; i++) {
+      const e = document.createElement('div');
+      e.className = 'eh2-day eh2-empty';
+      grid.appendChild(e);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(y, m, day);
+      const ds = dateStr(d);
+      const cell = document.createElement('div');
+      cell.className = 'eh2-day';
+      cell.style.animationDelay = (day * 10) + 'ms';
+      const isFuture = ds > today;
+      if (isFuture) cell.classList.add('eh2-future');
+      if (ds === today) cell.classList.add('eh2-today');
+      const entry = entries[ds];
+      let glyph = '', badge = '';
+      if (entry) {
+        cell.classList.add('eh2-' + entry.type);
+        glyph = charmGlyph(entry);
+        if (entry.time) {
+          const h = parseInt(entry.time.split(':')[0], 10);
+          if (h < 4) badge = '🌌';
+        }
+      }
+      cell.innerHTML = `<div class="eh2-day-num">${day}</div><div class="eh2-day-glyph">${glyph}</div>${badge ? `<div class="eh2-day-badge" title="stayed up past midnight">${badge}</div>` : ''}`;
+      if (!isFuture) cell.addEventListener('click', () => openLogModal(ds));
+      grid.appendChild(cell);
+    }
+  }
+
+  function renderAll() {
+    renderHero();
+    renderFlower();
+    renderGarland();
+    renderCalendar();
+  }
+
+  let logDate = null;
+  function openLogModal(ds) {
+    logDate = ds;
+    const entry = entries[ds];
+    const isToday = ds === todayStr();
+    $('eh2LogTitle').textContent = isToday ? 'How was last night, love? 💌' : `Logging ${parseDate(ds).toLocaleDateString('en-US',{month:'short',day:'numeric'})} 💌`;
+    selectedType = entry ? entry.type : null;
+    document.querySelectorAll('.eh2-choice').forEach(btn => btn.classList.toggle('eh2-selected', btn.dataset.type === selectedType));
+    const detail = $('eh2TimeDetail');
+    if (selectedType === 'early' || selectedType === 'late') {
+      detail.style.display = 'block';
+      const mins = entry.time ? (normTime(entry.time)) : normTime(settings.goalTime);
+      $('eh2TimeSlider').value = mins;
+      $('eh2TimeReadout').textContent = minutesToLabel(mins);
+    } else {
+      detail.style.display = 'none';
+    }
+    $('eh2SubmitLog').disabled = !selectedType;
+    $('eh2DeleteLog').style.display = entry ? 'inline-block' : 'none';
+    $('eh2LogOverlay').classList.add('eh2-open');
+  }
+  function closeLogModal() { $('eh2LogOverlay').classList.remove('eh2-open'); logDate = null; }
+
+  document.querySelectorAll('.eh2-choice').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedType = btn.dataset.type;
+      document.querySelectorAll('.eh2-choice').forEach(b => b.classList.toggle('eh2-selected', b === btn));
+      const detail = $('eh2TimeDetail');
+      if (selectedType === 'early' || selectedType === 'late') {
+        detail.style.display = 'block';
+        const defaultMins = selectedType === 'early' ? normTime(settings.goalTime) - 15 : normTime(settings.goalTime) + 30;
+        $('eh2TimeSlider').value = Math.max(1260, Math.min(1560, defaultMins));
+        $('eh2TimeReadout').textContent = minutesToLabel(parseInt($('eh2TimeSlider').value, 10));
+      } else {
+        detail.style.display = 'none';
+      }
+      $('eh2SubmitLog').disabled = false;
+    });
+  });
+  $('eh2TimeSlider').addEventListener('input', (e) => {
+    $('eh2TimeReadout').textContent = minutesToLabel(parseInt(e.target.value, 10));
+  });
+
+  async function submitLog() {
+    if (!logDate || !selectedType) return;
+    const entry = { type: selectedType };
+    if (selectedType === 'early' || selectedType === 'late') {
+      entry.time = minutesToHHMM(parseInt($('eh2TimeSlider').value, 10));
+      // trust the actual time over the button label if it disagrees
+      entry.type = isEarly(entry.time) ? 'early' : 'late';
+    }
+    entries[logDate] = entry;
+    await saveEntries();
+    closeLogModal();
+    renderAll();
+  }
+  async function deleteLog() {
+    if (!logDate) return;
+    delete entries[logDate];
+    await saveEntries();
+    closeLogModal();
+    renderAll();
+  }
+
+  $('eh2OpenLog').addEventListener('click', () => openLogModal(todayStr()));
+  $('eh2CancelLog').addEventListener('click', closeLogModal);
+  $('eh2SubmitLog').addEventListener('click', submitLog);
+  $('eh2DeleteLog').addEventListener('click', deleteLog);
+  $('eh2LogOverlay').addEventListener('click', (e) => { if (e.target.id === 'eh2LogOverlay') closeLogModal(); });
+
+  function openSettings() {
+    $('eh2NameInput').value = settings.herName || '';
+    $('eh2GoalInput').value = settings.goalTime;
+    $('eh2LengthInput').value = settings.challengeDays;
+    $('eh2SettingsOverlay').classList.add('eh2-open');
+  }
+  async function saveSettingsFromModal() {
+    settings.herName = $('eh2NameInput').value.trim();
+    settings.goalTime = $('eh2GoalInput').value || settings.goalTime;
+    settings.challengeDays = Math.max(7, parseInt($('eh2LengthInput').value, 10) || settings.challengeDays);
+    await saveSettings();
+    $('eh2SettingsOverlay').classList.remove('eh2-open');
+    renderAll();
+  }
+  $('eh2SettingsBtn').addEventListener('click', openSettings);
+  $('eh2CancelSettings').addEventListener('click', () => $('eh2SettingsOverlay').classList.remove('eh2-open'));
+  $('eh2SaveSettings').addEventListener('click', saveSettingsFromModal);
+  $('eh2SettingsOverlay').addEventListener('click', (e) => { if (e.target.id === 'eh2SettingsOverlay') $('eh2SettingsOverlay').classList.remove('eh2-open'); });
+
+  $('eh2CloseCelebration').addEventListener('click', () => $('eh2Celebration').classList.remove('eh2-open'));
+
+  (async function init() {
+    buildFloaties();
+    await loadData();
+    renderAll();
+  })();
+})();
+</script>
