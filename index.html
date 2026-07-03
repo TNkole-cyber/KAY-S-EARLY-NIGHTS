@@ -254,6 +254,9 @@ input[type="range"].eh2-slider::-moz-range-thumb {
 </style>
 
 <div class="eh2-root" id="eh2Root">
+  <audio id="eh2SongEarly" src="assets/early-song.mp3" preload="auto"></audio>
+  <audio id="eh2SongLate" src="assets/late-song.mp3" preload="auto"></audio>
+  <audio id="eh2SongExcused" src="assets/excused-song.mp3" preload="auto"></audio>
   <div class="eh2-floaties" id="eh2Floaties"></div>
   <button class="eh2-settings-btn" id="eh2SettingsBtn" title="Settings">⚙</button>
 
@@ -340,12 +343,22 @@ input[type="range"].eh2-slider::-moz-range-thumb {
 </div>
 
 <script>
+  
 (function() {
   const ENTRIES_KEY = 'eh2-entries';
   const SETTINGS_KEY = 'eh2-settings';
   let entries = {};
   let settings = { herName: '', goalTime: '23:30', challengeDays: 30, startDate: null, lastCelebratedStreak: 0, challengeCelebrated: false };
   let selectedType = null;
+  function playSongFor(type) {
+    const ids = { early: 'eh2SongEarly', late: 'eh2SongLate', excused: 'eh2SongExcused' };
+    const id = ids[type];
+    if (!id) return;
+    const song = $(id);
+    if (!song) return;
+    song.currentTime = 0;
+    song.play().catch(err => console.log('Playback blocked:', err));
+  }
 
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
@@ -641,7 +654,7 @@ input[type="range"].eh2-slider::-moz-range-thumb {
     $('eh2TimeReadout').textContent = minutesToLabel(parseInt(e.target.value, 10));
   });
 
-  async function submitLog() {
+async function submitLog() {
     if (!logDate || !selectedType) return;
     const entry = { type: selectedType };
     if (selectedType === 'early' || selectedType === 'late') {
@@ -653,6 +666,7 @@ input[type="range"].eh2-slider::-moz-range-thumb {
     await saveEntries();
     closeLogModal();
     renderAll();
+    playSongFor(entry.type);
   }
   async function deleteLog() {
     if (!logDate) return;
